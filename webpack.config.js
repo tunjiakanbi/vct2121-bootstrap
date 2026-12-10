@@ -18,22 +18,25 @@ module.exports = {
           loader: 'css-loader'
         },
         {
-          // Loader for webpack to process CSS with PostCSS
-          loader: 'postcss-loader',
-          options: {
-            postcssOptions: {
-              plugins: [function () {
-                return [
-                  require('autoprefixer')
-                ];
-              }]
+            // Loader for webpack to process CSS with PostCSS
+            loader: 'postcss-loader',
+            options: {
+              postcssOptions: {
+                plugins: [require('autoprefixer')]
+              }
+            }
+          },
+          {
+            // Compiles SASS/SCSS with Dart Sass (replaces the deprecated node-sass)
+            loader: 'sass-loader',
+            options: {
+              sassOptions: {
+                // Hide deprecation warnings coming from Bootstrap 4's own SCSS
+                quietDeps: true,
+                silenceDeprecations: ['import', 'global-builtin', 'color-functions']
+              }
             }
           }
-        },
-        {
-          // Loads a SASS/SCSS file and compiles it to CSS
-          loader: 'sass-loader'
-        }
       ]
     }]
   }
